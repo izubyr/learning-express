@@ -1,4 +1,8 @@
 const express = require('express')
+const dotenv = require('dotenv')
+
+// load env variables
+dotenv.config()
 
 // create a server
 const app = express()
@@ -7,7 +11,13 @@ const app = express()
 app.use(express.json())
 
 // define the port
-const PORT = 3001
+const PORT = process.env.PORT 
+
+if (!PORT) {
+    console.error('Port not defined')
+    process.exit(1)
+    
+}
 
 const PRODUCTS = [
     { id: 1, name: "system", price: 2000 },
