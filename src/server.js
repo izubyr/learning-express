@@ -1,14 +1,16 @@
-const express = require('express')
-const dotenv = require('dotenv')
+import express from 'express'
+import { config } from 'dotenv'
+import { logger } from './middleware/logger.js'
 
 // load env variables
-dotenv.config()
+config()
 
 // create a server
 const app = express()
 
 // middleware
 app.use(express.json())
+app.use(logger)
 
 // define the port
 const PORT = process.env.PORT 
@@ -28,14 +30,13 @@ const PRODUCTS = [
 
 // get all products
 app.get('/products', (req, res) => {
-    console.log(`Got a request from: ${req.path}`);
+    
 
     res.send(PRODUCTS)
 })
 
 // get product by id
 app.get('/products/:id', (req, res) => {
-    console.log(`Got a request from: ${req.path}`);
 
     // extract id fro request parameters
     const { id } = req.params
@@ -49,7 +50,6 @@ app.get('/products/:id', (req, res) => {
 
 // register the endpoints
 app.get('/', (req, res) => {
-    console.log(`Got a request from: ${req.baseUrl}`);
 
     // send a response
     res.send("Hello World!")
@@ -57,7 +57,6 @@ app.get('/', (req, res) => {
 
 // check for server health
 app.get('/health', (req, res) => {
-    console.log(`Got a request from: ${req.path}`);
 
     // send a response
     res.send("I am OK")
