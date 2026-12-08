@@ -15,6 +15,7 @@ const PRODUCTS = [
     { id: 3, name: "screen", price: 3000 }
 ]
 
+
 // get all products
 app.get('/products', (req, res) => {
     console.log(`Got a request from: ${req.path}`);
