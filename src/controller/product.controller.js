@@ -1,24 +1,16 @@
-import express from "express"
-
-
-
 const PRODUCTS = [
     { id: 1, name: "system", price: 2000 },
     { id: 2, name: "phone", price: 1000 },
     { id: 3, name: "screen", price: 3000 }
 ]
 
-
-// declare a router
-const router = express.Router()
-
-// get all products
-router.get('/', (req, res) => {
+// get all products 
+export const getAllProducts = (req, res) => {
     res.send(PRODUCTS)
-})
+}
 
-// get product by id
-router.get('/:id', (req, res) => {
+// get product by ID
+export const getProductByID = (req, res) => {
 
     // extract id fro request parameters
     const { id } = req.params
@@ -28,42 +20,10 @@ router.get('/:id', (req, res) => {
 
     // response
     res.send(foundProduct)
-})
+}
 
-// register the endpoints
-router.get('/', (req, res) => {
-
-    // send a response
-    res.send("Hello World!")
-})
-
-// check for server health
-router.get('/health', (req, res) => {
-
-    // send a response
-    res.send("I am OK")
-})
-
-router.post('/', (req, res) => {
-    // get product from request
-
-    const product = req.body
-
-    console.log(product);
-
-    // define
-    const id = PRODUCTS.length + 1
-    product.id = id
-
-    // add the product
-    PRODUCTS.push(product)
-
-    // send a response
-    res.send(product)
-})
-
-// update a product
-router.patch('/:id', (req, res) => {
+// update a product by ID
+export const updateProductByID = (req, res) => {
     // get the id from request parameters
     const { id } = req.params
 
@@ -83,7 +43,23 @@ router.patch('/:id', (req, res) => {
 
     // send the updated product
     res.send(foundProduct)
-})
+}
 
+// add a new product
+export const addNewProduct = (req, res) => {
+    // get product from request
 
-export default router
+    const product = req.body
+
+    console.log(product);
+
+    // define
+    const id = PRODUCTS.length + 1
+    product.id = id
+
+    // add the product
+    PRODUCTS.push(product)
+
+    // send a response
+    res.send(product)
+}
