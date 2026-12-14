@@ -1,7 +1,7 @@
 import express from 'express'
 import { config } from 'dotenv'
 import { logger } from './middleware/logger.js'
-import productsRouter from './routes/product.js'
+import productsRouter from './routes/product.routes.js'
 
 // load env variables
 config()
@@ -21,6 +21,20 @@ if (!PORT) {
     process.exit(1)
     
 }
+
+// register the endpoints
+app.get('/', (req, res) => {
+
+    // send a response
+    res.send("Hello World!")
+})
+
+// check for server health
+app.get('/health', (req, res) => {
+
+    // send a response
+    res.send("I am OK")
+})
 
 
 
