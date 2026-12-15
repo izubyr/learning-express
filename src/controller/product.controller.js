@@ -1,3 +1,5 @@
+import { createProduct, findProductByID, getProducts, updateProductByID as updateProductByIDModel } from "../models/product.models.js"
+
 const PRODUCTS = [
     { id: 1, name: "system", price: 2000 },
     { id: 2, name: "phone", price: 1000 },
@@ -5,61 +7,50 @@ const PRODUCTS = [
 ]
 
 // get all products 
-export const getAllProducts = (req, res) => {
-    res.send(PRODUCTS)
+export const getAllProducts = async (req, res) => {
+    // get the product 
+    const product = await getProducts()
+    // send back the product
+    res.send(product)
 }
 
 // get product by ID
-export const getProductByID = (req, res) => {
+export const getProductByID = async (req, res) => {
 
     // extract id fro request parameters
     const { id } = req.params
 
     // find a product that matches teh request 
-    const foundProduct = PRODUCTS.find((product) => product.id == id)
+    const foundProduct = await findProductByID(Number(id))
 
     // response
     res.send(foundProduct)
 }
 
 // update a product by ID
-export const updateProductByID = (req, res) => {
+export const updateProductByID = async (req, res) => {
     // get the id from request parameters
     const { id } = req.params
 
     // get the product from req.body
-    const { name, price } = req.body
+    const product = req.body
 
     // find a product that matches the requested id
-    const foundProduct = PRODUCTS.find((product) => product.id == id)
+    const updatedProduct = await updateProductByIDModel(Number(id), product)
+    res.send(updatedProduct)
 
-    // update the product
-    if (name) {
-        foundProduct.name = name
-    }
-    if (price) {
-        foundProduct.price = price
-    }
 
-    // send the updated product
-    res.send(foundProduct)
 }
 
 // add a new product
-export const addNewProduct = (req, res) => {
+export const addNewProduct = async (req, res) => {
     // get product from request
 
     const product = req.body
 
-    console.log(product);
+    const newProduct = await createProduct(product)
 
-    // define
-    const id = PRODUCTS.length + 1
-    product.id = id
-
-    // add the product
-    PRODUCTS.push(product)
 
     // send a response
-    res.send(product)
+    res.send(newProduct)
 }
