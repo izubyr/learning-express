@@ -43,7 +43,7 @@ export const updateUser = async (req, res) => {
 
     const updatedUser = await updateUserByID(id, user)
 
-    res.send(updateUser)
+    res.send(updatedUser)
 }
 
 // delete a user

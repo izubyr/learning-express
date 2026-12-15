@@ -39,7 +39,7 @@ export const findUserByEmail = async (email) => {
 
 // create user
 export const createUser = async (user) => {
-    const newUser = await prisma.user.create({ date: user })
+    const newUser = await prisma.user.create({ data: user })
 
     return newUser
 }
