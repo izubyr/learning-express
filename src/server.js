@@ -2,6 +2,7 @@ import express from 'express'
 import { config } from 'dotenv'
 import { logger } from './middleware/logger.js'
 import productsRouter from './routes/product.routes.js'
+import userRouter from './routes/users.routes.js'
 
 // load env variables
 config()
@@ -40,6 +41,10 @@ app.get('/health', (req, res) => {
 
 // define the product router
 app.use("/products", productsRouter)
+
+
+// define the users router
+app.use("/users", userRouter)
 
 
 

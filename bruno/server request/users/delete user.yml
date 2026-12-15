@@ -1,0 +1,20 @@
+info:
+  name: delete user
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "{{base_url}}/users/:id"
+  params:
+    - name: id
+      value: 393eb6ca-291b-4b08-b73d-59d830de6b2d
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
