@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs"
 import { createUser, deleteUserByID, findAllUsers, findUserByID, updateUserByID } from "../models/users.models.js"
 
 // get all users
@@ -10,7 +11,7 @@ export const getAllUsers = async (req, res) => {
 // get user by id
 export const getUserByID = async (req, res) => {
 
-    const {id} = req.params
+    const { id } = req.params
 
     const user = await findUserByID(id)
 
@@ -20,7 +21,7 @@ export const getUserByID = async (req, res) => {
 // find user by email
 export const getUserByEmail = async (req, res) => {
 
-    const {email} = req.params
+    const { email } = req.params
 
     const user = await findUserByID(email)
 
@@ -29,7 +30,10 @@ export const getUserByEmail = async (req, res) => {
 
 // add a new user
 export const addUser = async (req, res) => {
-    const user = req.body 
+    const user = req.body
+
+    const SALT = process.env.SALT
+    user.password = await bcrypt.hash(user.password, Number(SALT))
 
     const newUser = await createUser(user)
 
@@ -38,8 +42,8 @@ export const addUser = async (req, res) => {
 
 // updating a user
 export const updateUser = async (req, res) => {
-    const {id} = req.params
-    const user = req.body  
+    const { id } = req.params
+    const user = req.body
 
     const updatedUser = await updateUserByID(id, user)
 
@@ -48,7 +52,7 @@ export const updateUser = async (req, res) => {
 
 // delete a user
 export const removeUser = async (req, res) => {
-    const {id} = req.params
+    const { id } = req.params
 
     const removedUser = await deleteUserByID(id)
 
