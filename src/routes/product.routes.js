@@ -1,5 +1,6 @@
 import express from "express"
 import { addNewProduct, getAllProducts, getProductByID, updateProductByID } from "../controller/product.controller.js"
+import { authenticated } from "../middleware/auth.middleware.js"
 
 
 
@@ -16,10 +17,10 @@ router.get('/:id', getProductByID)
 
 
 // add new product
-router.post('/', addNewProduct)
+router.post('/', authenticated, addNewProduct)
 
 // update a product by ID
-router.patch('/:id', updateProductByID)
+router.patch('/:id', authenticated, updateProductByID)
 
 
 export default router

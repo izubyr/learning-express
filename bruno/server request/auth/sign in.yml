@@ -1,0 +1,23 @@
+info:
+  name: sign in
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/signin"
+  body:
+    type: json
+    data: |-
+      {
+        "email":"zubairu77@gmail.com",
+        "password":"zubairu778"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
