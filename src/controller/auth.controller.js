@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs"
-import { createUser, findUserByEmail } from "../models/users.models"
+import { createUser, findUserByEmail } from "../models/users.models.js"
 
 // sign in a user
 export const signin = async (req, res) => {
@@ -7,18 +7,21 @@ export const signin = async (req, res) => {
 
     if (!user.email || !user.password) {
         res.status(400).send("Email and Password are required")
+        return
     }
 
-    const foundUser = await findUserByEmail(user.emial)
+    const foundUser = await findUserByEmail(user.email)
 
     if (!foundUser) {
         res.status(404).send("User not found")
+        return
     }
 
     const isMatch = await bcrypt.compare(user.password, foundUser.password)
 
     if (!isMatch) {
         res.status(401).send("Invalid password")
+        return
     }
 
     res.send("User logged in successfully")

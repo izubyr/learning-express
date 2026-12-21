@@ -3,6 +3,7 @@ import { config } from 'dotenv'
 import { logger } from './middleware/logger.js'
 import productsRouter from './routes/product.routes.js'
 import userRouter from './routes/users.routes.js'
+import authRouter from './routes/auth.route.js'
 
 // load env variables
 config()
@@ -45,6 +46,9 @@ app.use("/products", productsRouter)
 
 // define the users router
 app.use("/users", userRouter)
+
+// define the auth router
+app.use("/auth", authRouter)
 
 
 
