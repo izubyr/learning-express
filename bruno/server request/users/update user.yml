@@ -14,7 +14,8 @@ http:
     type: json
     data: |-
       {
-        "name":"zainab"
+        "name":"waleeda",
+        "email":"mohammadhauwa47@gmail.com"
       }
   auth: inherit
 
