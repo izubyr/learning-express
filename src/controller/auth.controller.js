@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs"
+import jwt from "jsonwebtoken"
 import { createUser, findUserByEmail } from "../models/users.models.js"
 
 // sign in a user
@@ -24,7 +25,11 @@ export const signin = async (req, res) => {
         return
     }
 
-    res.send("User logged in successfully")
+    const JWT_SECRET = process.env.JWT_SECRET
+
+    const token = jwt.sign({userID: foundUser.id}, JWT_SECRET, {expiresIn: "1h"})
+
+    res.status(200).json({token, userID: foundUser.id, name: foundUser.name, email: foundUser.email})
 }
 
 // sign up a user
